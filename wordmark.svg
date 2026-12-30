@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="272" viewBox="0 0 1600 272">
+  <title>Peter Zyambo</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      text {
+        animation: enter .85s cubic-bezier(.2,.8,.2,1) both;
+      }
+      path {
+        animation: enter .7s .16s both;
+      }
+      path + path {
+        animation-delay: .28s;
+      }
+    }
+
+    @keyframes enter {
+      from { opacity: .15; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <rect width="1600" height="272" fill="#000000"/>
+  <text x="65" y="181"
+        font-family="Arial, Liberation Sans, sans-serif"
+        font-size="134" font-weight="bold" letter-spacing="-7"
+        fill="#ffffff">Peter Zyambo</text>
+
+  <g transform="translate(1389 81)" fill="#ffffff">
+    <path d="M0 0h118L98 20H0zM98 30h20v80H20l20-20h58z"/>
+    <path d="M0 110V30h84z"/>
+  </g>
+</svg>
