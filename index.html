@@ -140,7 +140,74 @@
       section p { transition-delay: .15s; }
       section > :last-child { transition-delay: .2s; }
     }
-  </style>
+  body {
+  isolation: isolate;
+}
+
+/* Animated monochrome background */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  top: 4%;
+  right: -35vmax;
+  width: 95vmax;
+  height: 85vmax;
+
+  background: repeating-radial-gradient(
+    ellipse closest-side,
+    transparent 0 15px,
+    rgb(255 255 255 / 20%) 16px,
+    transparent 17px
+  );
+
+  mask-image: radial-gradient(
+    ellipse closest-side,
+    transparent 20%,
+    black 56%,
+    transparent 98%
+  );
+
+  transform: rotate(-25deg) scaleY(.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  body::before {
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift {
+    to {
+      transform:
+        translate(-5vw, -9vh)
+        rotate(12deg)
+        scaleY(.8);
+    }
+  }
+
+  /* Scroll-responsive typography */
+  @supports (animation-timeline: view()) {
+
+    section h2 {
+      animation: slide-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    @keyframes slide-in {
+      from {
+        translate: -4vw 0;
+      }
+
+      to {
+        translate: 0 0;
+      }
+    }
+  }
+}
+</style>
 </head>
 <body id="top">
   <div id="progress" aria-hidden="true"></div>
