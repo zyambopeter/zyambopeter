@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peter Zyambo — Just Another Founder</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #000;
+      color: white;
+      font: 18px/1.55 Arial, sans-serif;
+    }
+
+    main, nav, footer {
+      width: 88%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    nav, footer, .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1em;
+    }
+
+    nav, footer { padding: 28px 0; }
+    small, nav, footer { font: 14px/1.5 monospace; }
+
+    a {
+      position: relative;
+      display: inline-block;
+      padding: 6px 0;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: white;
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+
+    a:hover::after, a:focus-visible::after { transform: scaleX(1); }
+    a:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+
+    header, section {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 80vh;
+      min-height: 80svh;
+      padding: 10vh 0;
+    }
+
+    h1, h2, p { margin: 0; }
+
+    h1, h2 {
+      font-weight: 600;
+      letter-spacing: -.076em;
+      line-height: .94;
+    }
+
+    h1 { font-size: min(21vw, 268px); margin-left: -.055em; }
+    h2 { font-size: min(12vw, 154px); margin: 36px 0; }
+    .row { width: 100%; margin-top: 46px; }
+
+    p {
+      max-width: 38ch;
+      margin-bottom: 34px;
+      font-size: clamp(20px, 2.4vw, 32px);
+      letter-spacing: -.025em;
+      line-height: 1.38;
+    }
+
+    section::before, footer::before, #progress {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: white;
+      transform-origin: left;
+    }
+
+    footer { position: relative; }
+
+    #progress {
+      position: fixed;
+      z-index: 2;
+      height: 3px;
+      transform: scaleX(0);
+    }
+
+    .links { display: flex; flex-wrap: wrap; gap: 12px 30px; }
+
+    @media (max-width: 600px) {
+      nav, footer, small { font-size: 12px; }
+      .row { align-items: flex-start; flex-direction: column; }
+      header { min-height: 74vh; min-height: 74svh; }
+      section { min-height: 70vh; min-height: 70svh; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+      a::after { transition: transform .32s; }
+
+      header h1, header .row {
+        animation: rise .85s cubic-bezier(.2,.8,.2,1) both;
+      }
+
+      header .row { animation-delay: .12s; }
+
+      @keyframes rise {
+        from { opacity: 0; transform: translateY(28px); }
+        to { opacity: 1; transform: none; }
+      }
+
+      section > * {
+        transition: opacity .65s, transform .8s cubic-bezier(.2,.8,.2,1);
+      }
+
+      section::before { transition: transform .85s ease; }
+      section.pending::before { transform: scaleX(0); }
+      section.pending > * { opacity: 0; transform: translateY(24px); }
+      section h2 { transition-delay: .08s; }
+      section p { transition-delay: .15s; }
+      section > :last-child { transition-delay: .2s; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div id="progress" aria-hidden="true"></div>
+
+  <nav>
+    <span>Just Another Founder</span>
+    <a href="https://github.com/zyambopeter">GitHub ↗</a>
+  </nav>
+
+  <main>
+    <header>
+      <h1>Peter<br>Zyambo</h1>
+      <div class="row">
+        <span>Software engineer &amp; startup founder · Zambia</span>
+        <a href="#work">What I build ↓</a>
+      </div>
+    </header>
+
+    <section id="work">
+      <small>01 / What I build</small>
+      <h2>Consumer<br>apps</h2>
+      <p>I build apps for phones and the web. The part I keep coming back to is the first minute. Can someone open the app and do what they came for without a tutorial?</p>
+    </section>
+
+    <section>
+      <small>02 / Development</small>
+      <h2>Web &amp; mobile</h2>
+      <p>I started coding at 13. Today I build with TypeScript, using Next.js for the web and Expo for mobile. I use Supabase for sign-in and storage.</p>
+      <a href="https://github.com/zyambopeter?tab=repositories">Browse my repositories ↗</a>
+    </section>
+
+    <section>
+      <small>03 / YouTube</small>
+      <h2>PeterBuilds</h2>
+      <p>I document the process of building apps, including the bugs I run into along the way.</p>
+      <div class="links">
+        <a href="https://www.youtube.com/@PeterBuilds-i1f">PeterBuilds ↗</a>
+        <a href="https://www.youtube.com/@zyambopeter">Just Another Founder ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Peter Zyambo</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <script>
+    const progressBar = document.querySelector("#progress");
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    let updateQueued = false;
+
+    function updateProgress() {
+      updateQueued = false;
+      const scrollDistance = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const progress = motion.matches
+        ? Math.min(1, Math.max(0, scrollY / scrollDistance))
+        : 0;
+      progressBar.style.transform = "scaleX(" + progress + ")";
+    }
+
+    function scheduleUpdate() {
+      if (updateQueued) return;
+      updateQueued = true;
+      requestAnimationFrame(updateProgress);
+    }
+
+    addEventListener("scroll", scheduleUpdate, { passive: true });
+    addEventListener("resize", scheduleUpdate);
+    motion.addEventListener("change", updateProgress);
+    updateProgress();
+
+    if (motion.matches && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove("pending");
+            observer.unobserve(entry.target);
+          }
+        }
+      });
+
+      document.querySelectorAll("section").forEach(section => {
+        if (section.getBoundingClientRect().top >= innerHeight) {
+          section.classList.add("pending");
+          observer.observe(section);
+          section.addEventListener("focusin", () => section.classList.remove("pending"));
+        }
+      });
+    }
+  </script>
+</body>
+</html>
